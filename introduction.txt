@@ -1,0 +1,7 @@
+Hi!
+Let's play a game of Hangman.
+The rules are simple.
+The goal is to identify the secret word before the man hangs.
+Guess a letter. If it's in the secret word, it is revealed. If it's not...
+...the man is one step closer to his demise.
+Guess a letter. Good Luck!

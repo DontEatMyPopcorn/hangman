@@ -76,3 +76,59 @@ __()()____|
 ||            || _ _ C _ E _ _ _ _ _ _ _ ||__()()____| ||
 ||            ||     *                   || /    \     ||
 ||============||=======================================||
+
+||============||=======================================||
+||Greetings,  ||      A B C D E F G      ||      ____  ||
+||let's play  ||       H I J K L M       ||   __|    | ||
+||a game of   ||      N O P Q R S T      ||  |xx|    | ||
+||hangman.    ||       U V W X Y Z       || ()  ()   | ||
+||            ||                         || ()  ()   | ||
+||            ||                         ||  ()()    | ||
+||            || _ _ C _ E _ _ _ _ _ _ _ ||__()()____| ||
+||            ||     *                   || /    \     ||
+||============||=======================================||
+
+||=======================================||
+||      A B C D E F G      ||      ____  ||
+||       H I J K L M       ||   __|    | ||
+||      N O P Q R S T      ||  |xx|    | ||
+||       U V W X Y Z       || ()  ()   | ||
+||                         || ()  ()   | ||
+||                         ||  ()()    | ||
+|| _ _ C _ E _ _ _ _ _ _ _ ||__()()____| ||
+||     *                   || /    \     ||
+||=======================================||
+Greetings, let's play a game of hangman.
+
+
+
+Game
+    Start
+    Load
+    Iterate Rounds
+    Save
+    Win/Lose
+Round
+    Guess
+    Update Board
+Board
+    Available Letters
+    Man State
+    Answer State
+    Display Message? / Display Round Result
+
+
+Flow
+    Start Game/Load Game
+        Start: When a new game is started, your script should load in the dictionary and randomly select a word between 5 and 12 characters long for the secret word.
+        Load: Load save state.
+    Round
+        Guess/Save
+            Guess: user inputs a letter
+            Save: save state to a file and exit
+        Right/Wrong
+            Right: remove letter, update answer
+            Wrong: remove letter, draw man
+    Win/Lose
+        Win: answer complete
+        Lose: man complete

@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+# The game coordinate the start/end of the game and interating through rounds.
+class Game
+  def initialize
+    game_introduction
+  end
+
+  private
+
+  def game_introduction
+    # FUTURE: Load game or start new. For now, just start new.
+    start_new_game
+  end
+
+  def start_new_game
+    puts 'read intro from a file? introduction.txt'
+  end
+end
