@@ -14,6 +14,11 @@ class Game
   end
 
   def start_new_game
-    puts 'read intro from a file? introduction.txt'
+    File.open('introduction.txt') do |file|
+      file.each_line do |line|
+        puts line
+        sleep 0.5
+      end
+    end
   end
 end
