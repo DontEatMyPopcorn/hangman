@@ -2,8 +2,8 @@
 
 # The round collects user input and evaluates the results.
 class Round
-  def initialize
-    puts 'Hi 2.'
-    Board.new
+  def initialize(round_number)
+    @round_number = round_number
+    puts "Round #{@round_number} conducted.."
   end
 end
