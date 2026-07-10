@@ -11,7 +11,8 @@ LOCATION_ROPE = 15
 LOCATION_POLE_ARRAY = [17, 16, 13, 9, 7, 5, 3, 2, 1].freeze
 
 HANGMAN_DROP = '/    \\'
-HANGMAN_EYES = 'XX'
+HANGMAN_EYES_ALIVE = 'OO'
+HANGMAN_EYES_KILL = 'XX'
 HANGMAN_FEET = '()()'
 HANGMAN_LEGS = '()()'
 HANGMAN_HANDS = '()  ()'
@@ -38,9 +39,9 @@ class Board
     @hangman = Array.new(18)
     initialize_hangman
     show_board
-    update_board(1)
-    update_board(2)
-    update_board(3)
+    (1..8).each do |i|
+      puts update_board(i)
+    end
   end
 
   def show_board
@@ -51,8 +52,23 @@ class Board
     puts "||       U V W X Y Z       || #{@hangman[8]}   #{@hangman[9]} ||"
     puts "||                         || #{@hangman[6]}   #{@hangman[7]} ||"
     puts "||                         ||  #{@hangman[4]}    #{@hangman[5]} ||"
-    puts "|| _ _ C _ E _ _ _ _ _ _ _ ||#{@hangman[1]}#{@hangman[2]}#{@hangman[3]} ||"
+    puts "|| _ _ C _ E _ _ _ _ _ _ _ ||#{@hangman[1]}#{@hangman[2]}#{@hangman[3]}_||"
     puts "||     *                   || #{@hangman[0]}     ||"
+    puts '||                         ||            ||'
+    puts '||=======================================||'
+  end
+
+  def show_kill_board
+    puts '||=======================================||'
+    puts '||      A B C D E F G      ||      ____  ||'
+    puts '||       H I J K L M       ||     |    | ||'
+    puts '||      N O P Q R S T      ||   __|    | ||'
+    puts '||       U V W X Y Z       ||  |xx|    | ||'
+    puts '||                         || ()  ()   | ||'
+    puts '||                         || ()  ()   | ||'
+    puts '|| _ _ C _ E _ _ _ _ _ _ _ ||__()()____|_||'
+    puts '||     *                   || /()()\\     ||'
+    puts '||                         ||            ||'
     puts '||=======================================||'
   end
 
@@ -64,6 +80,16 @@ class Board
       show_rope
     when 3
       show_head
+    when 4
+      show_arms
+    when 5
+      show_hands
+    when 6
+      show_legs
+    when 7
+      show_feet
+    when 8
+      show_kill
     end
   end
 
@@ -91,7 +117,47 @@ class Board
     @hangman.each_with_index do |_value, key|
       @hangman[key] = HANGMAN_HEAD_ARRAY[LOCATION_HEAD_ARRAY.index(key)] if LOCATION_HEAD_ARRAY.include?(key)
     end
+    @hangman[LOCATION_EYES] = HANGMAN_EYES_ALIVE
     show_board
+  end
+
+  def show_arms
+    puts 'step 4'
+    puts 'show arms'
+    @hangman[LOCATION_ARMS] = HANGMAN_ARMS
+    show_board
+  end
+
+  def show_hands
+    puts 'step 5'
+    puts 'show hands'
+    @hangman[LOCATION_HANDS] = HANGMAN_HANDS
+    show_board
+  end
+
+  def show_legs
+    puts 'step 6'
+    puts 'show legs'
+    @hangman[LOCATION_LEGS] = HANGMAN_LEGS
+    show_board
+  end
+
+  def show_feet
+    puts 'step 7'
+    puts 'show feet'
+    @hangman[LOCATION_FEET] = HANGMAN_FEET
+    show_board
+  end
+
+  def show_kill
+    puts 'step 8'
+    puts 'show kill'
+    show_kill_board
+
+    # Replace with show_kill_board
+    # @hangman[LOCATION_DROP] = HANGMAN_DROP
+    # @hangman[LOCATION_EYES] = HANGMAN_EYES
+    # show_board
   end
 
   def initialize_hangman
