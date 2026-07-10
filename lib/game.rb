@@ -12,17 +12,18 @@ class Game
     # FUTURE: Load game or start new. For now, just start new.
     start_new_game
     loop do
-      Round.new(@round)
+      @current_round = Round.new(@round)
       @round += 1
       break if game_over?
     end
+    finish_the_game
   end
 
   def start_new_game
     File.open('introduction.txt') do |file|
       file.each_line do |line|
         puts line
-        sleep 0.2
+        # sleep 0.2
       end
     end
     @board = Board.new
@@ -30,8 +31,18 @@ class Game
   end
 
   def game_over?
-    return false unless @round == 4
+    return false unless @current_round.win || @current_round.lose
 
     true
+  end
+
+  def finish_the_game
+    if @current_round.win
+      puts 'You Win!'
+    elsif @current_round.lose
+      puts 'You Lose!'
+    else
+      puts 'Error? no win or lose?'
+    end
   end
 end
