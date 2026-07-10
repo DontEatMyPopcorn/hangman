@@ -38,9 +38,9 @@ class Board
     @hangman = Array.new(18)
     initialize_hangman
     show_board
-    step_1
-    step_2
-    step_3
+    update_board(1)
+    update_board(2)
+    update_board(3)
   end
 
   def show_board
@@ -56,9 +56,20 @@ class Board
     puts '||=======================================||'
   end
 
+  def update_board(step)
+    case step
+    when 1
+      show_pole
+    when 2
+      show_rope
+    when 3
+      show_head
+    end
+  end
+
   private
 
-  def step_1
+  def show_pole
     puts 'step 1'
     puts 'show pole'
     @hangman.each_with_index do |_value, key|
@@ -67,14 +78,14 @@ class Board
     show_board
   end
 
-  def step_2
+  def show_rope
     puts 'step 2'
     puts 'show rope'
     @hangman[LOCATION_ROPE] = HANGMAN_ROPE
     show_board
   end
 
-  def step_3
+  def show_head
     puts 'step 3'
     puts 'show head'
     @hangman.each_with_index do |_value, key|
