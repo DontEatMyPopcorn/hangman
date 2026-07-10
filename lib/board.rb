@@ -1,5 +1,35 @@
 # frozen_string_literal: true
 
+LOCATION_DROP = 0
+LOCATION_EYES = 11
+LOCATION_FEET = 2
+LOCATION_LEGS = 4
+LOCATION_HANDS = 6
+LOCATION_ARMS = 8
+LOCATION_HEAD_ARRAY = [10, 11, 12, 14]
+LOCATION_ROPE = 15
+LOCATION_POLE_ARRAY = [17, 16, 13, 9, 7, 5, 3, 2, 1].freeze
+
+HANGMAN_DROP = '/    \\'
+HANGMAN_EYES = 'XX'
+HANGMAN_FEET = '()()'
+HANGMAN_LEGS = '()()'
+HANGMAN_HANDS = '()  ()'
+HANGMAN_ARMS = '()  ()'
+HANGMAN_HEAD_ARRAY = ['|', '__', '|', '__']
+HANGMAN_ROPE = '|'
+HANGMAN_POLE_ARRAY = ['____', '|', '|', '|', '|', '|', '____|', '____', '__'].freeze
+# ||=======================================||
+# ||      A B C D E F G      ||      HHHH  ||
+# ||       H I J K L M       ||   EEF    G ||
+# ||      N O P Q R S T      ||  ABBC    D ||
+# ||       U V W X Y Z       || 888888   9 ||
+# ||                         || 666666   7 ||
+# ||                         ||  4444    5 ||
+# || _ _ C _ E _ _ _ _ _ _ _ ||11222233333 ||
+# ||     *                   || 000000     ||
+# ||=======================================||
+
 # The board represents the state of the answer, letters, and hangman.
 class Board
   def initialize
@@ -8,6 +38,9 @@ class Board
     @hangman = Array.new(18)
     initialize_hangman
     show_board
+    step_1
+    step_2
+    step_3
   end
 
   def show_board
@@ -24,6 +57,31 @@ class Board
   end
 
   private
+
+  def step_1
+    puts 'step 1'
+    puts 'show pole'
+    @hangman.each_with_index do |_value, key|
+      @hangman[key] = HANGMAN_POLE_ARRAY[LOCATION_POLE_ARRAY.index(key)] if LOCATION_POLE_ARRAY.include?(key)
+    end
+    show_board
+  end
+
+  def step_2
+    puts 'step 2'
+    puts 'show rope'
+    @hangman[LOCATION_ROPE] = HANGMAN_ROPE
+    show_board
+  end
+
+  def step_3
+    puts 'step 3'
+    puts 'show head'
+    @hangman.each_with_index do |_value, key|
+      @hangman[key] = HANGMAN_HEAD_ARRAY[LOCATION_HEAD_ARRAY.index(key)] if LOCATION_HEAD_ARRAY.include?(key)
+    end
+    show_board
+  end
 
   def initialize_hangman
     @hangman[0] = '      '
