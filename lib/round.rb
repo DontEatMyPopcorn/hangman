@@ -12,18 +12,17 @@ class Round
 
     check_user_input
 
-    puts "Round #{@round_number} conducted.."
     check_for_win
-    return unless @round_number == 8
-
-    @lose = true
   end
 
   private
 
   def retreive_user_input
+    puts 'Last chance...' if @round_number == 8
+    puts 'Guess a letter:'
     @input = gets.chomp.upcase
     @board.reveal_pointer.fill(' ')
+    puts "\n\n\n\n\n\n\n\n\n"
   end
 
   def check_user_input
@@ -31,27 +30,28 @@ class Round
       @board.options[@board.options.index(@input)] = ' '
       check_answer
     else
-      puts 'you already tried that!'
-      puts 'round fail!'
+      puts 'You already tried that!'
       @board.update_board(@round_number)
       @fail = true
+      @lose = true if @round_number == 8
     end
   end
 
   def check_answer
     if @board.secret_word.include?(@input)
       @board.secret_word.each_with_index do |letter, index|
-        if letter == @input
-          @board.revealed_word[index] = letter
-          @board.reveal_pointer[index] = '*'
-        end
+        next unless letter == @input
+
+        @board.revealed_word[index] = letter
+        @board.reveal_pointer[index] = '*'
+        puts 'Right!'
       end
       @board.show_board
     else
-      puts 'WRONG'
-      puts 'round fail!'
+      puts 'Wrong...'
       @board.update_board(@round_number)
       @fail = true
+      @lose = true if @round_number == 8
     end
   end
 

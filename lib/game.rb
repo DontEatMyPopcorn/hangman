@@ -32,9 +32,10 @@ class Game
     File.open('introduction.txt') do |file|
       file.each_line do |line|
         puts line
-        # sleep 0.2
+        sleep 0.2
       end
     end
+    sleep 1
     initialize_word
     @board = Board.new(@secret_word)
     @round = 1
@@ -48,6 +49,7 @@ class Game
   end
 
   def finish_the_game
+    puts "The word was #{@board.static_secret_word}!"
     if @current_round.win
       puts 'You Win!'
     elsif @current_round.lose

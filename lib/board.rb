@@ -37,11 +37,8 @@ class Board
 
   def initialize(secret_word)
     @secret_word = secret_word.chars
-    puts 'SECRET WORD:'
-    puts @secret_word
     @static_secret_word = secret_word
     initialize_secret_word
-    puts 'beep boop intialized Board.'
     @options = ('A'..'Z').to_a
     @hangman = Array.new(18)
     initialize_hangman
@@ -85,8 +82,8 @@ class Board
     puts "||       #{@options[20]} #{@options[21]} #{@options[22]} #{@options[23]} #{@options[24]} #{@options[25]}       ||  |xx|    | ||"
     puts '||                         || ()  ()   | ||'
     puts '||                         || ()  ()   | ||'
-    puts "|| #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} ||__()()____|_||"
-    puts "|| #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} || /()()\\     ||"
+    puts "|| #{@revealed_word[0]} #{@revealed_word[1]} #{@revealed_word[2]} #{@revealed_word[3]} #{@revealed_word[4]} #{@revealed_word[5]} #{@revealed_word[6]} #{@revealed_word[7]} #{@revealed_word[8]} #{@revealed_word[9]} #{@revealed_word[10]} #{@revealed_word[11]} ||__()()____|_||"
+    puts '||                         || /()()\\     ||'
     puts '||                         ||            ||'
     puts '||=======================================||'
   end
@@ -115,8 +112,8 @@ class Board
   private
 
   def show_pole
-    puts 'step 1'
-    puts 'show pole'
+    # puts 'step 1'
+    # puts 'show pole'
     @hangman.each_with_index do |_value, key|
       @hangman[key] = HANGMAN_POLE_ARRAY[LOCATION_POLE_ARRAY.index(key)] if LOCATION_POLE_ARRAY.include?(key)
     end
@@ -124,15 +121,15 @@ class Board
   end
 
   def show_rope
-    puts 'step 2'
-    puts 'show rope'
+    # puts 'step 2'
+    # puts 'show rope'
     @hangman[LOCATION_ROPE] = HANGMAN_ROPE
     show_board
   end
 
   def show_head
-    puts 'step 3'
-    puts 'show head'
+    # puts 'step 3'
+    # puts 'show head'
     @hangman.each_with_index do |_value, key|
       @hangman[key] = HANGMAN_HEAD_ARRAY[LOCATION_HEAD_ARRAY.index(key)] if LOCATION_HEAD_ARRAY.include?(key)
     end
@@ -141,36 +138,36 @@ class Board
   end
 
   def show_arms
-    puts 'step 4'
-    puts 'show arms'
+    # puts 'step 4'
+    # puts 'show arms'
     @hangman[LOCATION_ARMS] = HANGMAN_ARMS
     show_board
   end
 
   def show_hands
-    puts 'step 5'
-    puts 'show hands'
+    # puts 'step 5'
+    # puts 'show hands'
     @hangman[LOCATION_HANDS] = HANGMAN_HANDS
     show_board
   end
 
   def show_legs
-    puts 'step 6'
-    puts 'show legs'
+    # puts 'step 6'
+    # puts 'show legs'
     @hangman[LOCATION_LEGS] = HANGMAN_LEGS
     show_board
   end
 
   def show_feet
-    puts 'step 7'
-    puts 'show feet'
+    # puts 'step 7'
+    # puts 'show feet'
     @hangman[LOCATION_FEET] = HANGMAN_FEET
     show_board
   end
 
   def show_kill
-    puts 'step 8'
-    puts 'show kill'
+    # puts 'step 8'
+    # puts 'show kill'
     show_kill_board
 
     # Replace with show_kill_board
