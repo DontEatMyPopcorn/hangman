@@ -26,6 +26,7 @@ class Round
   end
 
   def check_user_input
+    puts "You chose #{@input}..."
     if @board.options.include?(@input)
       @board.options[@board.options.index(@input)] = ' '
       check_answer
