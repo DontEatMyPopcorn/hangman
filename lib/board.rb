@@ -19,7 +19,7 @@ HANGMAN_HANDS = '()  ()'
 HANGMAN_ARMS = '()  ()'
 HANGMAN_HEAD_ARRAY = ['|', '__', '|', '__'].freeze
 HANGMAN_ROPE = '|'
-HANGMAN_POLE_ARRAY = ['____', '|', '|', '|', '|', '|', '____|', '____', '__'].freeze
+HANGMAN_POLE_ARRAY = ['____', '|', '|', '|', '|', '|', '____|_', '____', '__'].freeze
 # ||=======================================||
 # ||      A B C D E F G      ||      HHHH  ||
 # ||       H I J K L M       ||   EEF    G ||
@@ -51,7 +51,7 @@ class Board
     puts "||       #{@options[20]} #{@options[21]} #{@options[22]} #{@options[23]} #{@options[24]} #{@options[25]}       || #{@hangman[8]}   #{@hangman[9]} ||"
     puts "||                         || #{@hangman[6]}   #{@hangman[7]} ||"
     puts "||                         ||  #{@hangman[4]}    #{@hangman[5]} ||"
-    puts "|| _ _ C _ E _ _ _ _ _ _ _ ||#{@hangman[1]}#{@hangman[2]}#{@hangman[3]}_||"
+    puts "|| _ _ C _ E _ _ _ _ _ _ _ ||#{@hangman[1]}#{@hangman[2]}#{@hangman[3]}||"
     puts "||     *                   || #{@hangman[0]}     ||"
     puts '||                         ||            ||'
     puts '||=======================================||'
@@ -163,7 +163,7 @@ class Board
     @hangman[0] = '      '
     @hangman[1] = '  '
     @hangman[2] = '    '
-    @hangman[3] = '     '
+    @hangman[3] = '      '
     @hangman[4] = '    '
     @hangman[5] = ' '
     @hangman[6] = '      '
