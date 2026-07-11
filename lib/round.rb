@@ -13,7 +13,7 @@ class Round
     check_user_input
 
     puts "Round #{@round_number} conducted.."
-
+    check_for_win
     return unless @round_number == 8
 
     @lose = true
@@ -23,7 +23,7 @@ class Round
 
   def retreive_user_input
     @input = gets.chomp.upcase
-    puts "input: #{@input}"
+    @board.reveal_pointer.fill(' ')
   end
 
   def check_user_input
@@ -39,14 +39,26 @@ class Round
   end
 
   def check_answer
-    puts "i can't check your answer yet."
-    # success:
-    @board.show_board
-    # or fail:
-    # puts 'you already tried that!'
-    # puts 'round fail!'
-    # @board.update_board(@round_number)
-    # @fail = true
+    if @board.secret_word.include?(@input)
+      @board.secret_word.each_with_index do |letter, index|
+        if letter == @input
+          @board.revealed_word[index] = letter
+          @board.reveal_pointer[index] = '*'
+        end
+      end
+      @board.show_board
+    else
+      puts 'WRONG'
+      puts 'round fail!'
+      @board.update_board(@round_number)
+      @fail = true
+    end
+  end
+
+  def check_for_win
+    return unless @board.revealed_word.join.rstrip == @board.static_secret_word
+
+    @win = true
   end
   # to finish the game use these
   # @win = true

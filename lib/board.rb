@@ -33,10 +33,13 @@ HANGMAN_POLE_ARRAY = ['____', '|', '|', '|', '|', '|', '____|_', '____', '__'].f
 
 # The board represents the state of the answer, letters, and hangman.
 class Board
-  attr_accessor :options
+  attr_accessor :options, :secret_word, :revealed_word, :reveal_pointer, :static_secret_word
 
   def initialize(secret_word)
-    @secret_word = secret_word
+    @secret_word = secret_word.chars
+    puts 'SECRET WORD:'
+    puts @secret_word
+    @static_secret_word = secret_word
     initialize_secret_word
     puts 'beep boop intialized Board.'
     @options = ('A'..'Z').to_a
@@ -46,13 +49,13 @@ class Board
   end
 
   def initialize_secret_word
-    @revealed_word = Array.new(@secret_word.length, '_')
+    @revealed_word = Array.new(@static_secret_word.length, '_')
     loop do
       break if @revealed_word.length == 13
 
       @revealed_word.push(' ')
     end
-    @reveal_pointer = Array.new(@secret_word.length, ' ')
+    @reveal_pointer = Array.new(@static_secret_word.length, ' ')
     loop do
       break if @reveal_pointer.length == 13
 
