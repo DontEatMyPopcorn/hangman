@@ -12,9 +12,10 @@ class Game
     # FUTURE: Load game or start new. For now, just start new.
     start_new_game
     loop do
-      @current_round = Round.new(@round)
-      @round += 1
+      @current_round = Round.new(@round, @board)
       break if game_over?
+
+      @round += 1 if @current_round.fail == true
     end
     finish_the_game
   end

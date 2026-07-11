@@ -6,7 +6,7 @@ LOCATION_FEET = 2
 LOCATION_LEGS = 4
 LOCATION_HANDS = 6
 LOCATION_ARMS = 8
-LOCATION_HEAD_ARRAY = [10, 11, 12, 14]
+LOCATION_HEAD_ARRAY = [10, 11, 12, 14].freeze
 LOCATION_ROPE = 15
 LOCATION_POLE_ARRAY = [17, 16, 13, 9, 7, 5, 3, 2, 1].freeze
 
@@ -17,7 +17,7 @@ HANGMAN_FEET = '()()'
 HANGMAN_LEGS = '()()'
 HANGMAN_HANDS = '()  ()'
 HANGMAN_ARMS = '()  ()'
-HANGMAN_HEAD_ARRAY = ['|', '__', '|', '__']
+HANGMAN_HEAD_ARRAY = ['|', '__', '|', '__'].freeze
 HANGMAN_ROPE = '|'
 HANGMAN_POLE_ARRAY = ['____', '|', '|', '|', '|', '|', '____|', '____', '__'].freeze
 # ||=======================================||
@@ -33,23 +33,22 @@ HANGMAN_POLE_ARRAY = ['____', '|', '|', '|', '|', '|', '____|', '____', '__'].fr
 
 # The board represents the state of the answer, letters, and hangman.
 class Board
+  attr_accessor :options
+
   def initialize
     puts 'beep boop intialized Board.'
-    @options = ('a'..'z').to_a
+    @options = ('A'..'Z').to_a
     @hangman = Array.new(18)
     initialize_hangman
     show_board
-    (1..8).each do |i|
-      puts update_board(i)
-    end
   end
 
   def show_board
     puts '||=======================================||'
-    puts "||      A B C D E F G      ||      #{@hangman[17]}  ||"
-    puts "||       H I J K L M       ||   #{@hangman[14]}#{@hangman[15]}    #{@hangman[16]} ||"
-    puts "||      N O P Q R S T      ||  #{@hangman[10]}#{@hangman[11]}#{@hangman[12]}    #{@hangman[13]} ||"
-    puts "||       U V W X Y Z       || #{@hangman[8]}   #{@hangman[9]} ||"
+    puts "||      #{@options[0]} #{@options[1]} #{@options[2]} #{@options[3]} #{@options[4]} #{@options[5]} #{@options[6]}      ||      #{@hangman[17]}  ||"
+    puts "||       #{@options[7]} #{@options[8]} #{@options[9]} #{@options[10]} #{@options[11]} #{@options[12]}       ||   #{@hangman[14]}#{@hangman[15]}    #{@hangman[16]} ||"
+    puts "||      #{@options[13]} #{@options[14]} #{@options[15]} #{@options[16]} #{@options[17]} #{@options[18]} #{@options[19]}      ||  #{@hangman[10]}#{@hangman[11]}#{@hangman[12]}    #{@hangman[13]} ||"
+    puts "||       #{@options[20]} #{@options[21]} #{@options[22]} #{@options[23]} #{@options[24]} #{@options[25]}       || #{@hangman[8]}   #{@hangman[9]} ||"
     puts "||                         || #{@hangman[6]}   #{@hangman[7]} ||"
     puts "||                         ||  #{@hangman[4]}    #{@hangman[5]} ||"
     puts "|| _ _ C _ E _ _ _ _ _ _ _ ||#{@hangman[1]}#{@hangman[2]}#{@hangman[3]}_||"
@@ -60,10 +59,10 @@ class Board
 
   def show_kill_board
     puts '||=======================================||'
-    puts '||      A B C D E F G      ||      ____  ||'
-    puts '||       H I J K L M       ||     |    | ||'
-    puts '||      N O P Q R S T      ||   __|    | ||'
-    puts '||       U V W X Y Z       ||  |xx|    | ||'
+    puts "||      #{@options[0]} #{@options[1]} #{@options[2]} #{@options[3]} #{@options[4]} #{@options[5]} #{@options[6]}      ||      ____  ||"
+    puts "||       #{@options[7]} #{@options[8]} #{@options[9]} #{@options[10]} #{@options[11]} #{@options[12]}       ||     |    | ||"
+    puts "||      #{@options[13]} #{@options[14]} #{@options[15]} #{@options[16]} #{@options[17]} #{@options[18]} #{@options[19]}      ||   __|    | ||"
+    puts "||       #{@options[20]} #{@options[21]} #{@options[22]} #{@options[23]} #{@options[24]} #{@options[25]}       ||  |xx|    | ||"
     puts '||                         || ()  ()   | ||'
     puts '||                         || ()  ()   | ||'
     puts '|| _ _ C _ E _ _ _ _ _ _ _ ||__()()____|_||'
