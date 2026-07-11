@@ -14,8 +14,11 @@ class Game
   end
 
   def initialize_word
-    library = File.readlines('google-10000-english-no-swears.txt').map(&:chomp)
-    @secret_word = library.sample.upcase
+    loop do
+      library = File.readlines('google-10000-english-no-swears.txt').map(&:chomp)
+      @secret_word = library.sample.upcase
+      break if @secret_word.length >= 5
+    end
   end
 
   def conduct_game
