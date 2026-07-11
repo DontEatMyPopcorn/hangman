@@ -35,12 +35,20 @@ HANGMAN_POLE_ARRAY = ['____', '|', '|', '|', '|', '|', '____|_', '____', '__'].f
 class Board
   attr_accessor :options
 
-  def initialize
+  def initialize(secret_word)
+    @secret_word = secret_word
+    @revealed_word = Array.new(secret_word.length, '_')
+    @reveal_pointer = Array.new(secret_word.length, ' ')
+    p "revealed word: #{@revealed_word}"
     puts 'beep boop intialized Board.'
     @options = ('A'..'Z').to_a
     @hangman = Array.new(18)
+    initialize_secret_word
     initialize_hangman
     show_board
+  end
+
+  def initialize_secret_word
   end
 
   def show_board
@@ -51,8 +59,8 @@ class Board
     puts "||       #{@options[20]} #{@options[21]} #{@options[22]} #{@options[23]} #{@options[24]} #{@options[25]}       || #{@hangman[8]}   #{@hangman[9]} ||"
     puts "||                         || #{@hangman[6]}   #{@hangman[7]} ||"
     puts "||                         ||  #{@hangman[4]}    #{@hangman[5]} ||"
-    puts "|| _ _ C _ E _ _ _ _ _ _ _ ||#{@hangman[1]}#{@hangman[2]}#{@hangman[3]}||"
-    puts "||     *                   || #{@hangman[0]}     ||"
+    puts "|| #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} ||#{@hangman[1]}#{@hangman[2]}#{@hangman[3]}||"
+    puts "|| #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} || #{@hangman[0]}     ||"
     puts '||                         ||            ||'
     puts '||=======================================||'
   end
@@ -65,8 +73,8 @@ class Board
     puts "||       #{@options[20]} #{@options[21]} #{@options[22]} #{@options[23]} #{@options[24]} #{@options[25]}       ||  |xx|    | ||"
     puts '||                         || ()  ()   | ||'
     puts '||                         || ()  ()   | ||'
-    puts '|| _ _ C _ E _ _ _ _ _ _ _ ||__()()____|_||'
-    puts '||     *                   || /()()\\     ||'
+    puts "|| #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} #{@revealed_word[0]} ||__()()____|_||"
+    puts "|| #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} #{@reveal_pointer[0]} || /()()\\     ||"
     puts '||                         ||            ||'
     puts '||=======================================||'
   end

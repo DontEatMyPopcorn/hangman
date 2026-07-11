@@ -19,6 +19,8 @@ class Round
     @lose = true
   end
 
+  private
+
   def retreive_user_input
     @input = gets.chomp.upcase
     puts "input: #{@input}"
@@ -27,12 +29,24 @@ class Round
   def check_user_input
     if @board.options.include?(@input)
       @board.options[@board.options.index(@input)] = ' '
-      @board.show_board
+      check_answer
     else
+      puts 'you already tried that!'
       puts 'round fail!'
       @board.update_board(@round_number)
       @fail = true
     end
+  end
+
+  def check_answer
+    puts "i can't check your answer yet."
+    # success:
+    @board.show_board
+    # or fail:
+    # puts 'you already tried that!'
+    # puts 'round fail!'
+    # @board.update_board(@round_number)
+    # @fail = true
   end
   # to finish the game use these
   # @win = true

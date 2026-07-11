@@ -11,6 +11,14 @@ class Game
   def game_introduction
     # FUTURE: Load game or start new. For now, just start new.
     start_new_game
+  end
+
+  def initialize_word
+    library = File.readlines('google-10000-english-no-swears.txt').map(&:chomp)
+    @secret_word = library.sample
+  end
+
+  def conduct_game
     loop do
       @current_round = Round.new(@round, @board)
       break if game_over?
@@ -27,8 +35,10 @@ class Game
         # sleep 0.2
       end
     end
-    @board = Board.new
+    initialize_word
+    @board = Board.new(@secret_word)
     @round = 1
+    conduct_game
   end
 
   def game_over?
